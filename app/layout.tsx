@@ -39,8 +39,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/valerie-photo.JPEG",
-        width: 4000,
-        height: 6000,
+        width: 1200,
+        height: 1800,
         alt: `Portrait de ${AUTHOR_NAME}`,
       },
     ],
