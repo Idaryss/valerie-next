@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Lato } from "next/font/google";
 import "./globals.css";
 import Footer from "./component/Footer";
-import { AUTHOR_NAME } from "./constant";
+import { AUTHOR_NAME, SITE_URL } from "./constant";
 import Navbar from "./component/Navbar";
 
 const playfairDisplay = Playfair_Display({
@@ -18,9 +18,40 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "Site d'Auteur Moderne",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${AUTHOR_NAME}, autrice — romans & romances`,
+    template: `%s | ${AUTHOR_NAME}`,
+  },
   description:
-    "Un site web moderne et responsive pour un auteur, présentant sa biographie, ses livres et ses actualités.",
+    "Site officiel de Valérie François, autrice de romans contemporains et de comédies romantiques signées Valy Péry. Découvrez ses livres, son actualité et échangez avec elle.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: "/",
+    siteName: AUTHOR_NAME,
+    title: `${AUTHOR_NAME}, autrice — romans & romances`,
+    description:
+      "Romans contemporains et comédies romantiques signées Valy Péry. Découvrez l'univers littéraire de Valérie François.",
+    images: [
+      {
+        url: "/valerie-photo.JPEG",
+        width: 4000,
+        height: 6000,
+        alt: `Portrait de ${AUTHOR_NAME}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${AUTHOR_NAME}, autrice — romans & romances`,
+    description:
+      "Romans contemporains et comédies romantiques signées Valy Péry.",
+    images: ["/valerie-photo.JPEG"],
+  },
 };
 
 export default function RootLayout({

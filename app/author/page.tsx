@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import React from "react";
 import { AUTHOR_BIO, AUTHOR_NAME } from "../constant";
+
+export const metadata: Metadata = {
+  title: "Biographie",
+  description: `Rencontrez ${AUTHOR_NAME}, autrice de romans contemporains installée à La Réunion, qui écrit aussi des comédies romantiques sous le nom de Valy Péry.`,
+  alternates: {
+    canonical: "/author",
+  },
+};
 
 const AuthorPage: React.FC = () => {
   return (

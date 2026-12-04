@@ -1,5 +1,10 @@
 import { Book, NewsEvent, PressItem } from "@/types";
 
+// URL canonique du site, utilisée pour le SEO (metadata, sitemap, robots, JSON-LD).
+// Surchargeable via la variable d'environnement NEXT_PUBLIC_SITE_URL.
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://valeriefrancois.fr";
+
 export const AUTHOR_NAME = "Valérie FRANCOIS";
 
 export const AUTHOR_BIO = `Autrice passionnée de romans contemporains, où l’émotion, les parcours de vie et les relations humaines occupent le premier rôle, Valérie François explore des histoires intimes et puissantes, ancrées dans le réel.\n
