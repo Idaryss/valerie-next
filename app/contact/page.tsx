@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const ContactPage: React.FC = () => {
   return (
-    <div className="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-lg shadow-xl">
+    <div className="max-w-3xl mx-auto bg-card p-8 md:p-12 rounded-lg shadow-xl">
       <h2 className="text-4xl font-bold text-center mb-4 font-serif">
         Contactez-moi
       </h2>

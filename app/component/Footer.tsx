@@ -26,7 +26,7 @@ const SocialIcon: React.FC<{ href: string; label: string; path: string }> = ({
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-white border-t border-stone-200">
+    <footer className="bg-card border-t border-stone-200">
       <div className="container mx-auto py-10 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-4 text-center">
           <p className="font-serif text-xl font-bold text-gray-900">

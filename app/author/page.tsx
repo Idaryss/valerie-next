@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const AuthorPage: React.FC = () => {
   return (
-    <div className="bg-white p-8 md:p-12 rounded-lg shadow-xl">
+    <div className="bg-card p-8 md:p-12 rounded-lg shadow-xl">
       <h2 className="text-4xl font-bold text-center mb-10 font-serif">
         À propos de l’autrice
       </h2>

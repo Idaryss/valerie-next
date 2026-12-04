@@ -5,6 +5,7 @@
   --foreground: #2b2622; /* encre brun foncé */
   --accent: #a63d3f; /* terracotta bordeaux, rappelle les couvertures */
   --accent-dark: #8a3032;
+  --card: #fffdf9; /* blanc cassé doux pour les cartes : moins dur que le blanc pur */
 }
 
 @theme inline {
@@ -12,6 +13,7 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-accent-dark: var(--accent-dark);
+  --color-card: var(--card);
   /* Les polices Google chargées dans layout.tsx sont enfin branchées :
      avant, font-sans pointait vers Geist (inexistante) et le body était forcé en Arial */
   --font-sans: var(--font-lato);

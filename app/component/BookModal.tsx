@@ -34,10 +34,10 @@ const BookModal: React.FC<{ book: Book; onClose: () => void }> = ({
       aria-labelledby={`book-title-${book.id}`}
     >
       <div
-        className="bg-white rounded-lg shadow-2xl overflow-hidden max-w-4xl w-full flex flex-col md:flex-row max-h-[90vh]"
+        className="bg-card rounded-lg shadow-2xl overflow-hidden max-w-4xl w-full flex flex-col md:flex-row max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-full md:w-1/3 flex-shrink-0 bg-gray-100 p-6 md:p-8 flex items-center justify-center">
+        <div className="w-full md:w-1/3 flex-shrink-0 bg-stone-100 p-6 md:p-8 flex items-center justify-center">
           {/* Dans la modale, object-contain est préférable pour voir toute la couverture */}
           <img
             src={book.coverImageUrl}

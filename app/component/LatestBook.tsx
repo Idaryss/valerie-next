@@ -24,7 +24,7 @@ const LatestBook: React.FC = () => {
 
   return (
     <>
-      <div className="bg-white p-8 md:p-12 rounded-lg shadow-lg border-t-4 border-accent">
+      <div className="bg-card p-8 md:p-12 rounded-lg shadow-lg border-t-4 border-accent">
         <div className="flex items-center gap-3 mb-8">
           <span className="h-px flex-1 bg-stone-200" />
           <h2 className="text-3xl font-bold text-center font-serif">

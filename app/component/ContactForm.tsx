@@ -186,7 +186,7 @@ const ContactForm: React.FC = () => {
                 onChange={(e) => setName(e.target.value)}
                 required
                 placeholder="Votre nom complet"
-                className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-accent focus:border-accent transition bg-white text-gray-900 placeholder:text-gray-400"
+                className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-accent focus:border-accent transition bg-card text-gray-900 placeholder:text-gray-400"
               />
             </div>
             <div>
@@ -204,7 +204,7 @@ const ContactForm: React.FC = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="votre.email@exemple.com"
-                className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-accent focus:border-accent transition bg-white text-gray-900 placeholder:text-gray-400"
+                className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-accent focus:border-accent transition bg-card text-gray-900 placeholder:text-gray-400"
               />
             </div>
           </div>
@@ -224,7 +224,7 @@ const ContactForm: React.FC = () => {
               onChange={(e) => setSubject(e.target.value)}
               required
               placeholder="Sujet de votre message"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-accent focus:border-accent transition bg-white text-gray-900 placeholder:text-gray-400"
+              className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-accent focus:border-accent transition bg-card text-gray-900 placeholder:text-gray-400"
             />
           </div>
 
@@ -243,7 +243,7 @@ const ContactForm: React.FC = () => {
               onChange={(e) => setMessage(e.target.value)}
               required
               placeholder="Écrivez votre message ici..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-accent focus:border-accent transition bg-white text-gray-900 placeholder:text-gray-400"
+              className="w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-accent focus:border-accent transition bg-card text-gray-900 placeholder:text-gray-400"
             ></textarea>
           </div>
 

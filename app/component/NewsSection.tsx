@@ -14,7 +14,7 @@ const PressCard: React.FC<{
 }> = ({ item, onImageClick }) =>
   item.imageUrl ? (
     <div
-      className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group cursor-pointer"
+      className="bg-card rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group cursor-pointer"
       onClick={() => onImageClick(item.imageUrl as string)}
       role="button"
       tabIndex={0}
@@ -38,7 +38,7 @@ const PressCard: React.FC<{
       </div>
     </div>
   ) : (
-    <div className="bg-white rounded-lg shadow-lg border-t-4 border-accent p-6 h-full flex flex-col transform hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
+    <div className="bg-card rounded-lg shadow-lg border-t-4 border-accent p-6 h-full flex flex-col transform hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
       <span
         aria-hidden="true"
         className="font-serif text-accent text-5xl leading-none select-none"
@@ -63,7 +63,7 @@ const EventCard: React.FC<{
   onOpen: (event: NewsEvent) => void;
 }> = ({ event, onOpen }) => (
   <div
-    className="group bg-white rounded-lg shadow-lg p-6 transform hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+    className="group bg-card rounded-lg shadow-lg p-6 transform hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
     onClick={() => onOpen(event)}
     onKeyDown={(e) => e.key === "Enter" && onOpen(event)}
     role="button"
@@ -109,7 +109,7 @@ const EventCard: React.FC<{
 );
 
 const UpcomingEventsCard: React.FC = () => (
-  <div className="bg-white p-10 rounded-lg shadow-lg text-center border-t-4 border-accent">
+  <div className="bg-card p-10 rounded-lg shadow-lg text-center border-t-4 border-accent">
     <span className="text-4xl" aria-hidden="true">
       🗓️
     </span>
@@ -210,7 +210,7 @@ const EventModal: React.FC<{ event: NewsEvent; onClose: () => void }> = ({
       aria-labelledby={`event-title-${event.id}`}
     >
       <div
-        className="bg-white rounded-lg shadow-2xl overflow-hidden max-w-3xl w-full max-h-[90vh] flex flex-col"
+        className="bg-card rounded-lg shadow-2xl overflow-hidden max-w-3xl w-full max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-6 md:p-8 border-b">
