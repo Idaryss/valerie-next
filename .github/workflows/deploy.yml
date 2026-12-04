@@ -13,6 +13,23 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # Génère le .env du serveur à partir des GitHub Secrets.
+      # Le délimiteur 'EOF' est quoté : les secrets contenant $, ` ou ! sont
+      # écrits tels quels, jamais interprétés par le shell.
+      - name: Generate .env from secrets
+        run: |
+          cat > .env <<'EOF'
+          SMTP_HOST=${{ secrets.SMTP_HOST }}
+          SMTP_USER=${{ secrets.SMTP_USER }}
+          SMTP_PASS=${{ secrets.SMTP_PASS }}
+          CONTACT_EMAIL=${{ secrets.CONTACT_EMAIL }}
+
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          TURNSTILE_SECRET_KEY=${{ secrets.TURNSTILE_SECRET_KEY }}
+
+          NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }}
+          EOF
+
       - name: Deploy via SFTP
         uses: wlixcc/SFTP-Deploy-Action@v1.2.6  
         with:

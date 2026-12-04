@@ -2,8 +2,10 @@ import { Book, NewsEvent, PressItem } from "@/types";
 
 // URL canonique du site, utilisée pour le SEO (metadata, sitemap, robots, JSON-LD).
 // Surchargeable via la variable d'environnement NEXT_PUBLIC_SITE_URL.
+// NB : `||` et non `??` pour qu'une variable définie mais vide retombe sur le défaut.
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://valeriefrancois.fr";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://valeriefrancois.fr";
 
 export const AUTHOR_NAME = "Valérie FRANCOIS";
 
