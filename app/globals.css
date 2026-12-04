@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf7f2; /* blanc cassé chaud, plus littéraire qu'un gris pur */
+  --foreground: #2b2622; /* encre brun foncé */
+  --accent: #a63d3f; /* terracotta bordeaux, rappelle les couvertures */
+  --accent-dark: #8a3032;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  /* Les polices Google chargées dans layout.tsx sont enfin branchées :
+     avant, font-sans pointait vers Geist (inexistante) et le body était forcé en Arial */
+  --font-sans: var(--font-lato);
+  --font-serif: var(--font-playfair-display);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
 }

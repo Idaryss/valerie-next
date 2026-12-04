@@ -140,7 +140,7 @@ const ContactForm: React.FC = () => {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="px-8 py-3 bg-gray-900 text-white font-semibold rounded-lg shadow-md hover:bg-gray-700 disabled:bg-gray-400 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300"
+            className="px-8 py-3 bg-accent text-white font-semibold rounded-lg shadow-md hover:bg-accent-dark disabled:bg-gray-400 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300"
           >
             {status === "sending" ? "Envoi..." : "Envoyer le message"}
           </button>

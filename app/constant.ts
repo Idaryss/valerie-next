@@ -45,59 +45,28 @@ export const NEW_ROMANCE_DATA: Book[] = [
 
 export const ALL_BOOKS_DATA: Book[] = [...NOVELS_DATA, ...NEW_ROMANCE_DATA];
 
-export const NEWS_EVENTS_DATA: NewsEvent[] = [
-  {
-    id: 1,
-    title: "Salon du Livre de Paris",
-    date: "12 Avril 2024 - 15h00",
-    location: "Grand Palais Éphémère, Paris",
-    description:
-      "Je serai présente sur le stand des éditions 'Plumes d'Argent' pour une séance de dédicaces de mon dernier roman, 'Les Sentinelles de Verre'.",
-    mapQuery: "Grand Palais Éphémère, Place Joffre, 75007 Paris, France",
-  },
-  {
-    id: 2,
-    title: "Rencontre et Dédicace à la Librairie 'Le Divan'",
-    date: "25 Mai 2024 - 18h00",
-    location: "Librairie Le Divan, Paris",
-    description:
-      "Une soirée d'échange et de discussion autour de mes inspirations et de mon processus d'écriture, suivie d'une séance de dédicaces.",
-    mapQuery:
-      "Librairie Le Divan, 203 Rue de la Convention, 75015 Paris, France",
-  },
-  {
-    id: 3,
-    title: "Festival 'Les Imaginales'",
-    date: "8 Juin 2024 - 11h00",
-    location: "Épinal",
-    description:
-      "Participation à une table ronde sur le thème 'Construire des mondes imaginaires', puis dédicaces sur le stand de la librairie partenaire.",
-    mapQuery: "Centre des Congrès, Épinal, France",
-  },
-];
+// TODO: remplir avec les vrais événements de Valérie (passés et à venir)
+export const NEWS_EVENTS_DATA: NewsEvent[] = [];
 
+// TODO: remplacer par les vrais articles de presse (+ imageUrl quand disponible)
 export const PRESS_DATA: PressItem[] = [
   {
     id: 1,
-    imageUrl: "https://picsum.photos/seed/press1/800/1100",
     title: "Une plume qui captive",
     source: "Le Figaro Littéraire, Avril 2024",
   },
   {
     id: 2,
-    imageUrl: "https://picsum.photos/seed/press2/800/1100",
     title: "L'interview vérité de Valérie FRANCOIS",
     source: "Magazine Lire, Mars 2024",
   },
   {
     id: 3,
-    imageUrl: "https://picsum.photos/seed/press3/800/1100",
     title: "Le phénomène littéraire du printemps",
     source: "France Culture, Mai 2024",
   },
   {
     id: 4,
-    imageUrl: "https://picsum.photos/seed/press4/800/1100",
     title: "Dans les coulisses de la création",
     source: "Le Monde des Livres, Avril 2024",
   },

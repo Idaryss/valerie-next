@@ -7,29 +7,46 @@ import { NEWS_EVENTS_DATA, PRESS_DATA } from "../constant";
 const PressCard: React.FC<{
   item: PressItem;
   onImageClick: (imageUrl: string) => void;
-}> = ({ item, onImageClick }) => (
-  <div
-    className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group cursor-pointer"
-    onClick={() => onImageClick(item.imageUrl)}
-    role="button"
-    tabIndex={0}
-    onKeyDown={(e) => e.key === "Enter" && onImageClick(item.imageUrl)}
-  >
-    <div className="relative">
-      <img
-        src={item.imageUrl}
-        alt={`Article de presse: ${item.title}`}
-        className="w-full h-96 object-cover"
-      />
-      <div className="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition-opacity duration-300 flex items-end justify-start p-4">
-        <div className="text-white">
-          <h3 className="text-lg font-bold">{item.title}</h3>
-          <p className="text-sm">{item.source}</p>
+}> = ({ item, onImageClick }) =>
+  item.imageUrl ? (
+    <div
+      className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group cursor-pointer"
+      onClick={() => onImageClick(item.imageUrl as string)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === "Enter" && onImageClick(item.imageUrl as string)}
+      aria-label={`Agrandir l'article : ${item.title}`}
+    >
+      <div className="relative">
+        <img
+          src={item.imageUrl}
+          alt={`Article de presse: ${item.title}`}
+          className="w-full h-96 object-cover"
+        />
+        <div className="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition-opacity duration-300 flex items-end justify-start p-4">
+          <div className="text-white">
+            <h3 className="text-lg font-bold">{item.title}</h3>
+            <p className="text-sm">{item.source}</p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-);
+  ) : (
+    <div className="bg-white rounded-lg shadow-lg border-t-4 border-accent p-6 h-full flex flex-col transform hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
+      <span
+        aria-hidden="true"
+        className="font-serif text-accent text-5xl leading-none select-none"
+      >
+        &ldquo;
+      </span>
+      <h3 className="text-xl font-bold font-serif text-gray-900 leading-snug mt-2 flex-grow">
+        {item.title}
+      </h3>
+      <p className="mt-4 text-sm uppercase tracking-wider text-gray-500 font-semibold">
+        {item.source}
+      </p>
+    </div>
+  );
 
 const ImageModal: React.FC<{ imageUrl: string; onClose: () => void }> = ({
   imageUrl,
@@ -174,7 +191,7 @@ const NewsSection: React.FC = () => {
           {NEWS_EVENTS_DATA.map((event) => (
             <div
               key={event.id}
-              className="bg-white p-6 rounded-lg shadow-lg border-l-4 border-gray-800 transform hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer"
+              className="bg-white p-6 rounded-lg shadow-lg border-l-4 border-accent transform hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer"
               onClick={() => setSelectedEvent(event)}
               onKeyDown={(e) => e.key === "Enter" && setSelectedEvent(event)}
               role="button"
@@ -185,9 +202,23 @@ const NewsSection: React.FC = () => {
                   <h3 className="text-2xl font-bold text-gray-900 font-serif">
                     {event.title}
                   </h3>
-                  <p className="text-sm text-gray-500 mt-1">{event.location}</p>
+                  <p className="text-sm text-gray-500 mt-1 flex items-center gap-1">
+                    <svg
+                      className="w-4 h-4 text-accent"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    {event.location}
+                  </p>
                 </div>
-                <span className="bg-gray-100 text-gray-800 text-xs font-semibold px-3 py-1 rounded-full text-right">
+                <span className="bg-accent/10 text-accent text-xs font-semibold px-3 py-1 rounded-full text-right whitespace-nowrap">
                   {event.date}
                 </span>
               </div>
@@ -195,14 +226,23 @@ const NewsSection: React.FC = () => {
             </div>
           ))}
           {NEWS_EVENTS_DATA.length === 0 && (
-            <p className="text-center text-gray-500">
-              Aucun événement à venir pour le moment. Revenez bientôt !
-            </p>
+            <div className="bg-white p-10 rounded-lg shadow-lg text-center border-t-4 border-accent">
+              <span className="text-4xl" aria-hidden="true">
+                🗓️
+              </span>
+              <p className="mt-4 text-gray-700 font-serif text-xl">
+                De nouvelles dates arrivent bientôt…
+              </p>
+              <p className="mt-2 text-gray-500 text-sm">
+                Dédicaces, salons, rencontres : suivez-moi sur les réseaux pour
+                être prévenu(e) en premier.
+              </p>
+            </div>
           )}
         </div>
       </section>
 
-      <hr className="my-16 border-t-2 border-gray-200" />
+      <hr className="my-16 border-t-2 border-stone-200" />
 
       <section id="press">
         <h3 className="text-3xl font-bold text-center mb-12 font-serif">

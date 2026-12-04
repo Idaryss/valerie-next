@@ -69,15 +69,37 @@ const BookModal: React.FC<{ book: Book; onClose: () => void }> = ({
                 <p key={index}>{paragraph}</p>
               ))}
           </div>
-          <div className="mt-auto pt-4">
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block w-full md:w-auto text-center px-8 py-3 bg-gray-900 text-white font-semibold rounded-lg shadow-md hover:bg-gray-700 transform hover:scale-105 transition-all duration-300"
-            >
-              Acheter ce livre
-            </a>
+          <div className="mt-auto pt-4 space-y-3">
+            <p className="text-sm text-gray-500 text-center md:text-left">
+              Disponible en librairie et en ligne
+            </p>
+            <div className="flex flex-col md:flex-row gap-3">
+              <a
+                href={
+                  book.buyUrl ??
+                  `https://www.amazon.fr/s?k=${encodeURIComponent(
+                    book.title + " Valérie François"
+                  )}`
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block flex-1 text-center px-8 py-3 bg-accent text-white font-semibold rounded-lg shadow-md hover:bg-accent-dark transform hover:scale-105 transition-all duration-300"
+              >
+                Commander sur Amazon
+              </a>
+              {!book.buyUrl && (
+                <a
+                  href={`https://www.fnac.com/SearchResult/ResultList.aspx?Search=${encodeURIComponent(
+                    book.title
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block flex-1 text-center px-8 py-3 border-2 border-gray-800 text-gray-800 font-semibold rounded-lg hover:bg-gray-800 hover:text-white transition-colors duration-300"
+                >
+                  Trouver en librairie
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>

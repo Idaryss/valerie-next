@@ -10,9 +10,12 @@ const BookGrid: React.FC<{ books: Book[] }> = ({ books }) => {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* Grille centrée : reste élégante même avec 1 ou 2 livres */}
+      <div className="flex flex-wrap justify-center gap-8">
         {books.map((book) => (
-          <BookCard key={book.id} book={book} onCardClick={setSelectedBook} />
+          <div key={book.id} className="w-full sm:w-[calc(50%-1rem)] lg:w-72">
+            <BookCard book={book} onCardClick={setSelectedBook} />
+          </div>
         ))}
       </div>
       {selectedBook && (

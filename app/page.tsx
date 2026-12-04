@@ -47,25 +47,34 @@ const Home = () => {
       />
       <div className="space-y-16 md:space-y-24">
         {/* Welcome Section */}
-        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-          <div className="md:w-1/3 w-full flex-shrink-0">
-            <img
-              src="/valerie-photo.JPEG"
-              alt={`Portrait de ${AUTHOR_NAME}`}
-              className="rounded-lg shadow-xl w-full h-auto object-cover"
-            />
+        <div className="flex flex-col md:flex-row items-center gap-10 md:gap-14">
+          <div className="w-full max-w-xs md:max-w-none md:w-1/3 flex-shrink-0">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -top-3 -left-3 w-full h-full rounded-lg border-2 border-accent/60"
+              />
+              <img
+                src="/valerie-photo.JPEG"
+                alt={`Portrait de ${AUTHOR_NAME}`}
+                className="relative rounded-lg shadow-xl w-full h-auto object-cover"
+              />
+            </div>
           </div>
           <div className="md:w-2/3 w-full">
-            <h1 className="text-3xl md:text-4xl font-bold font-serif text-gray-900 mb-6">
+            <p className="uppercase tracking-[0.25em] text-accent text-sm font-semibold mb-3">
+              Romans · New Romance
+            </p>
+            <h1 className="text-3xl md:text-5xl font-bold font-serif text-gray-900 mb-6 leading-tight">
               Bienvenue dans l’univers d’écriture de {AUTHOR_NAME}.
             </h1>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
+            <div className="space-y-4 text-gray-600 leading-relaxed text-lg">
               <p>{bioSummary}</p>
             </div>
 
             <Link
               href="/author"
-              className="inline-block mt-4 font-semibold text-gray-800 hover:text-gray-900 transition-colors duration-300 group"
+              className="inline-block mt-4 font-semibold text-accent hover:text-accent-dark transition-colors duration-300 group"
             >
               En savoir plus{" "}
               <span className="inline-block transition-transform group-hover:translate-x-1">
@@ -75,7 +84,7 @@ const Home = () => {
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <Link
                 href="/novels"
-                className="text-center px-8 py-3 bg-gray-900 text-white font-semibold rounded-lg shadow-md hover:bg-gray-700 transform hover:scale-105 transition-all duration-300"
+                className="text-center px-8 py-3 bg-accent text-white font-semibold rounded-lg shadow-md hover:bg-accent-dark transform hover:scale-105 transition-all duration-300"
               >
                 Découvrir ses Romans
               </Link>

@@ -14,10 +14,10 @@ const Navbar: React.FC<NavbarProps> = ({ authorName }) => {
 
   const navItems = [
     { path: "/", label: "ACCUEIL" },
-    { path: "/author", label: "AUTEUR" },
+    { path: "/author", label: "L'AUTRICE" },
     { path: "/novels", label: "ROMANS" },
     { path: "/new-romance", label: "NEW ROMANCE" },
-    { path: "/news", label: "PRESSE & EVENEMENT" },
+    { path: "/news", label: "PRESSE & ÉVÉNEMENTS" },
     { path: "/contact", label: "CONTACT" },
   ];
 
@@ -26,18 +26,18 @@ const Navbar: React.FC<NavbarProps> = ({ authorName }) => {
   const navLinkClasses = (path: string) => {
     const isActive = pathname === path;
     const common =
-      "px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300";
-    const active = "bg-gray-900 text-white";
-    const inactive = "text-gray-700 hover:bg-gray-200 hover:text-gray-900";
+      "px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors duration-300";
+    const active = "bg-accent text-white";
+    const inactive = "text-gray-700 hover:bg-stone-200/70 hover:text-gray-900";
     return `${common} ${isActive ? active : inactive}`;
   };
 
   const mobileNavLinkClasses = (path: string) => {
     const isActive = pathname === path;
     const common =
-      "block px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300";
-    const active = "bg-gray-900 text-white";
-    const inactive = "text-gray-700 hover:bg-gray-200 hover:text-gray-900";
+      "block px-3 py-2 rounded-md text-sm font-medium tracking-wide transition-colors duration-300";
+    const active = "bg-accent text-white";
+    const inactive = "text-gray-700 hover:bg-stone-200/70 hover:text-gray-900";
     return `${common} ${isActive ? active : inactive}`;
   };
 

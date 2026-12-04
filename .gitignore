@@ -42,3 +42,8 @@ next-env.d.ts
 
 .gitignore
 .git/
+
+# captures et snapshots locaux
+.playwright-mcp/
+proto/
+proto-live/

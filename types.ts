@@ -3,6 +3,8 @@ export interface Book {
   title: string;
   coverImageUrl: string;
   summary: string;
+  /** Lien direct vers la page d'achat ; sinon une recherche Amazon/Fnac est proposée */
+  buyUrl?: string;
 }
 
 export interface NewsEvent {
@@ -16,7 +18,8 @@ export interface NewsEvent {
 
 export interface PressItem {
   id: number;
-  imageUrl: string;
+  /** Optionnel : visuel de l'article (une carte typographique est générée sans image) */
+  imageUrl?: string;
   title: string;
   source: string;
 }
