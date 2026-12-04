@@ -271,10 +271,15 @@ const NewsSection: React.FC = () => {
           Événements
         </h3>
         <div className="max-w-3xl mx-auto space-y-8">
+          <UpcomingEventsCard />
+          {NEWS_EVENTS_DATA.length > 0 && (
+            <p className="text-xs uppercase tracking-[0.2em] text-gray-400 font-semibold text-center pt-4">
+              Derniers événements
+            </p>
+          )}
           {NEWS_EVENTS_DATA.map((event) => (
             <EventCard key={event.id} event={event} onOpen={setSelectedEvent} />
           ))}
-          <UpcomingEventsCard />
         </div>
       </section>
 

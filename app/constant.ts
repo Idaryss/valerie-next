@@ -50,16 +50,16 @@ export const NEWS_EVENTS_DATA: NewsEvent[] = [
   {
     id: 1,
     title: "Séance de dédicaces",
-    date: "14 Mars 2027 - 15h00",
+    date: "12 Avril 2025 - 15h00",
     location: "Librairie de l'Île, Saint-Denis, La Réunion",
     description:
-      "Venez échanger autour de mes romans lors d'une séance de dédicaces. J'y serai heureuse de vous rencontrer et de signer vos exemplaires.",
+      "Une belle rencontre autour de mes romans : échanges, dédicaces et sourires. Merci à toutes celles et ceux qui sont passés me voir !",
     mapQuery: "Saint-Denis, La Réunion",
   },
   {
     id: 2,
     title: "Rencontre littéraire",
-    date: "5 Avril 2027 - 18h00",
+    date: "3 Mai 2025 - 18h00",
     location: "Médiathèque, Saint-Pierre, La Réunion",
     description:
       "Une soirée discussion autour de l'écriture, des inspirations et du parcours d'une autrice hybride, suivie d'une séance de dédicaces.",
