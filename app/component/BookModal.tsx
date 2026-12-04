@@ -47,12 +47,19 @@ const BookModal: React.FC<{ book: Book; onClose: () => void }> = ({
         </div>
         <div className="w-full md:w-2/3 p-6 md:p-8 flex flex-col overflow-y-auto">
           <div className="flex justify-between items-start">
-            <h3
-              id={`book-title-${book.id}`}
-              className="text-2xl md:text-3xl font-bold font-serif text-gray-900 mb-4"
-            >
-              {book.title}
-            </h3>
+            <div className="mb-4">
+              <h3
+                id={`book-title-${book.id}`}
+                className="text-2xl md:text-3xl font-bold font-serif text-gray-900"
+              >
+                {book.title}
+              </h3>
+              {book.series && (
+                <p className="mt-1 text-sm font-semibold text-accent">
+                  {book.series}
+                </p>
+              )}
+            </div>
             <button
               className="text-gray-500 hover:text-gray-800 text-3xl transition-colors"
               onClick={onClose}
@@ -69,37 +76,20 @@ const BookModal: React.FC<{ book: Book; onClose: () => void }> = ({
                 <p key={index}>{paragraph}</p>
               ))}
           </div>
-          <div className="mt-auto pt-4 space-y-3">
-            <p className="text-sm text-gray-500 text-center md:text-left">
-              Disponible en librairie et en ligne
-            </p>
-            <div className="flex flex-col md:flex-row gap-3">
-              <a
-                href={
-                  book.buyUrl ??
-                  `https://www.amazon.fr/s?k=${encodeURIComponent(
-                    book.title + " Valérie François"
-                  )}`
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary inline-block flex-1 text-center px-8 py-3"
-              >
-                Commander sur Amazon
-              </a>
-              {!book.buyUrl && (
-                <a
-                  href={`https://www.fnac.com/SearchResult/ResultList.aspx?Search=${encodeURIComponent(
-                    book.title
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary inline-block flex-1 text-center px-8 py-3"
-                >
-                  Trouver en librairie
-                </a>
-              )}
-            </div>
+          <div className="mt-auto pt-4">
+            <a
+              href={
+                book.buyUrl ??
+                `https://www.amazon.fr/s?k=${encodeURIComponent(
+                  book.title + " Valérie François"
+                )}`
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary block w-full text-center px-8 py-3"
+            >
+              Commander sur Amazon
+            </a>
           </div>
         </div>
       </div>

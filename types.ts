@@ -1,6 +1,8 @@
 export interface Book {
   id: number;
   title: string;
+  /** Nom de la série et numéro de tome, affiché sous le titre (ex. « Opérations Lou t. 1 ») */
+  series?: string;
   coverImageUrl: string;
   summary: string;
   /** Lien direct vers la page d'achat ; sinon une recherche Amazon/Fnac est proposée */

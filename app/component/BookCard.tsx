@@ -29,6 +29,7 @@ const BookCard: React.FC<{ book: Book; onCardClick: (book: Book) => void }> = ({
       <h3 className="text-xl font-bold text-gray-900 font-serif leading-snug">
         {book.title}
       </h3>
+      {book.series && <p className="mt-1 text-sm text-gray-500">{book.series}</p>}
       <span className="mt-3 text-accent text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         Découvrir &rarr;
       </span>

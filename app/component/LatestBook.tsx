@@ -47,6 +47,11 @@ const LatestBook: React.FC = () => {
             <h3 className="text-2xl md:text-3xl font-bold text-gray-900 font-serif">
               {latestBook.title}
             </h3>
+            {latestBook.series && (
+              <p className="mt-1 text-sm font-semibold text-accent">
+                {latestBook.series}
+              </p>
+            )}
             <p className="mt-4 text-gray-600 leading-relaxed">
               {truncateSummary(latestBook.summary, 280)}
             </p>
