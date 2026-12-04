@@ -15,7 +15,7 @@ const NewsPage: React.FC = () => {
   return (
     <div>
       <h2 className="text-4xl font-bold text-center mb-16 font-serif">
-        PRESSE & EVENEMENT
+        Presse &amp; Événements
       </h2>
       <NewsSection />
     </div>

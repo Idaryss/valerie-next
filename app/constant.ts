@@ -45,8 +45,27 @@ export const NEW_ROMANCE_DATA: Book[] = [
 
 export const ALL_BOOKS_DATA: Book[] = [...NOVELS_DATA, ...NEW_ROMANCE_DATA];
 
-// TODO: remplir avec les vrais événements de Valérie (passés et à venir)
-export const NEWS_EVENTS_DATA: NewsEvent[] = [];
+// TODO: remplacer ces événements d'exemple par les vrais événements de Valérie
+export const NEWS_EVENTS_DATA: NewsEvent[] = [
+  {
+    id: 1,
+    title: "Séance de dédicaces",
+    date: "14 Mars 2027 - 15h00",
+    location: "Librairie de l'Île, Saint-Denis, La Réunion",
+    description:
+      "Venez échanger autour de mes romans lors d'une séance de dédicaces. J'y serai heureuse de vous rencontrer et de signer vos exemplaires.",
+    mapQuery: "Saint-Denis, La Réunion",
+  },
+  {
+    id: 2,
+    title: "Rencontre littéraire",
+    date: "5 Avril 2027 - 18h00",
+    location: "Médiathèque, Saint-Pierre, La Réunion",
+    description:
+      "Une soirée discussion autour de l'écriture, des inspirations et du parcours d'une autrice hybride, suivie d'une séance de dédicaces.",
+    mapQuery: "Saint-Pierre, La Réunion",
+  },
+];
 
 // TODO: remplacer par les vrais articles de presse (+ imageUrl quand disponible)
 export const PRESS_DATA: PressItem[] = [
