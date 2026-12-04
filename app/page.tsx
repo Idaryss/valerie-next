@@ -84,13 +84,13 @@ const Home = () => {
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <Link
                 href="/novels"
-                className="text-center px-8 py-3 bg-accent text-white font-semibold rounded-lg shadow-md hover:bg-accent-dark transform hover:scale-105 transition-all duration-300"
+                className="btn-primary text-center px-8 py-3"
               >
                 Découvrir ses Romans
               </Link>
               <Link
                 href="/new-romance"
-                className="text-center px-8 py-3 border-2 border-gray-800 text-gray-800 font-semibold rounded-lg hover:bg-gray-800 hover:text-white transition-colors duration-300"
+                className="btn-secondary text-center px-8 py-3"
               >
                 Découvrir ses Romances
               </Link>

@@ -83,7 +83,7 @@ const BookModal: React.FC<{ book: Book; onClose: () => void }> = ({
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block flex-1 text-center px-8 py-3 bg-accent text-white font-semibold rounded-lg shadow-md hover:bg-accent-dark transform hover:scale-105 transition-all duration-300"
+                className="btn-primary inline-block flex-1 text-center px-8 py-3"
               >
                 Commander sur Amazon
               </a>
@@ -94,7 +94,7 @@ const BookModal: React.FC<{ book: Book; onClose: () => void }> = ({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block flex-1 text-center px-8 py-3 border-2 border-gray-800 text-gray-800 font-semibold rounded-lg hover:bg-gray-800 hover:text-white transition-colors duration-300"
+                  className="btn-secondary inline-block flex-1 text-center px-8 py-3"
                 >
                   Trouver en librairie
                 </a>

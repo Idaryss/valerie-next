@@ -53,13 +53,13 @@ const LatestBook: React.FC = () => {
             <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <button
                 onClick={() => setSelectedBook(latestBook)}
-                className="px-6 py-2.5 bg-accent text-white font-semibold rounded-lg shadow-md hover:bg-accent-dark transition-colors duration-300"
+                className="btn-primary px-6 py-2.5"
               >
                 Lire le résumé
               </button>
               <Link
                 href={latestBookCategoryPath}
-                className="text-center px-6 py-2.5 border-2 border-gray-800 text-gray-800 font-semibold rounded-lg hover:bg-gray-800 hover:text-white transition-colors duration-300"
+                className="btn-secondary text-center px-6 py-2.5"
               >
                 Voir les livres de cette collection
               </Link>

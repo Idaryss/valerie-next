@@ -24,6 +24,21 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
+/* Boutons réutilisables : la variante porte l'identité visuelle (couleurs,
+   hover, transition) ; les tailles (px-/py-) et alignements restent dans le
+   markup pour laisser chaque bouton ajuster ses dimensions.
+   Dans @layer components pour que les utilitaires Tailwind
+   (ex. disabled:bg-gray-400) restent prioritaires dessus. */
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white font-semibold rounded-lg shadow-md hover:bg-accent-dark hover:scale-105 transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-accent text-accent font-semibold rounded-lg hover:bg-accent/10 transition-colors duration-300;
+  }
+}
+
 ::selection {
   background: var(--accent);
   color: #fff;
