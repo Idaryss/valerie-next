@@ -41,3 +41,13 @@ jobs:
           remote_path: sites/valeriefrancois.fr
           sftp_only: true
           rsyncArgs: "--exclude=.git --exclude=node_modules --exclude=*.log"
+
+      # L'action SFTP exclut les fichiers cachés (glob * dans entrypoint.sh),
+      # donc le .env doit être écrit séparément, directement sur le serveur.
+      - name: Write .env on the server
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sshpass > /dev/null
+          sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
+            "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
+            "cat > sites/valeriefrancois.fr/.env" < .env
+          echo ".env uploaded ($(wc -l < .env) lines, values masked)"
