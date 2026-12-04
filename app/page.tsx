@@ -4,6 +4,7 @@ import {
   ALL_BOOKS_DATA,
   AUTHOR_BIO,
   AUTHOR_NAME,
+  NOVELS_DATA,
   SITE_URL,
 } from "./constant";
 import LatestBook from "./component/LatestBook";
@@ -28,7 +29,9 @@ const Home = () => {
         "@type": "Book",
         name: book.title,
         author: { "@id": `${SITE_URL}/#author` },
-        url: `${SITE_URL}/novels`,
+        url: `${SITE_URL}${
+          NOVELS_DATA.some((b) => b.id === book.id) ? "/novels" : "/new-romance"
+        }`,
         image: `${SITE_URL}${book.coverImageUrl}`,
         description: book.summary,
         inLanguage: "fr",
