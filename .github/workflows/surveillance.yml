@@ -1,0 +1,114 @@
+name: Surveillance valeriefrancois.fr
+
+# ─────────────────────────────────────────────────────────────
+# Garde-fou créé après l'incident de minage (déc. 2026) :
+# un mineur (xmrig) a tourné 7 mois à 100 % CPU sans que personne
+# ne le voie. Ce workflow vérifie toutes les 15 minutes :
+#   1. que le site répond et sert la vraie page (pas la maintenance)
+#   2. via SSH, qu'aucun process suspect ne tourne (mineurs, watchdogs)
+#   3. qu'aucun process hors app ne consomme 90 %+ de CPU
+#   4. que l'app Next.js est bien en route
+# En cas de souci → email d'alerte immédiat (via les secrets SMTP).
+# ─────────────────────────────────────────────────────────────
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      notify_ok:
+        description: "Envoyer un email de confirmation même si tout est OK"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: surveillance
+  cancel-in-progress: false
+
+jobs:
+  surveiller:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le site (disponibilité + contenu)
+        run: |
+          CODE=$(curl -s -o /tmp/site.html -w "%{http_code}" --max-time 20 "https://valeriefrancois.fr")
+          if [ "$CODE" != "200" ]; then
+            echo "ALERTE=Le site répond HTTP $CODE au lieu de 200 (site down ou page d'erreur)." >> "$GITHUB_ENV"
+            exit 1
+          fi
+          if ! grep -q "Valérie" /tmp/site.html; then
+            echo "ALERTE=Le site répond 200 mais le contenu est anormal (page de maintenance remplacée ?)." >> "$GITHUB_ENV"
+            exit 1
+          fi
+
+      - name: Vérifier le serveur (process suspects, CPU, app)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sshpass > /dev/null
+          OUT=$(sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh \
+            -o StrictHostKeyChecking=no -o ConnectTimeout=15 \
+            "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" 'bash -s' <<'REMOTE'
+            # 1. Process connus comme malveillants (cf. incident déc. 2026)
+            SUSPECTS=$(ps aux | grep -iE "xmrig|moneroocean|kdevtmpfsi|kinsing|watchdogds|fgsd|miner\.sh" | grep -v grep)
+            if [ -n "$SUSPECTS" ]; then
+              echo "PROCESS SUSPECT DÉTECTÉ :"
+              echo "$SUSPECTS"
+            fi
+            # 2. Process hors app Node à 90 %+ de CPU (signe de minage ou détournement)
+            HIGH=$(ps aux --sort=-%cpu | awk 'NR>1 && $3+0>=90 && $0 !~ /node|next|npm/ {print $3"%  "$11"  "$12}')
+            if [ -n "$HIGH" ]; then
+              echo "PROCESS À 90%+ DE CPU (hors app) :"
+              echo "$HIGH"
+            fi
+            # 3. L'app Next.js tourne-t-elle toujours ?
+            if ! pgrep -f "next" > /dev/null; then
+              echo "L'application Next.js ne tourne pas (plus de process node/next)."
+            fi
+          REMOTE
+          ) || {
+            echo "ALERTE=Connexion SSH au serveur impossible (app arrêtée, serveur down ou identifiants invalides)." >> "$GITHUB_ENV"
+            exit 1
+          }
+          if [ -n "$OUT" ]; then
+            {
+              echo "ALERTE<<EOF"
+              echo "$OUT"
+              echo "EOF"
+            } >> "$GITHUB_ENV"
+            exit 1
+          fi
+
+      - name: Email de confirmation (déclenchement manuel uniquement)
+        if: github.event_name == 'workflow_dispatch' && inputs.notify_ok == true
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.SMTP_USER }}
+          password: ${{ secrets.SMTP_PASS }}
+          subject: "✅ Surveillance valeriefrancois.fr — tout est OK"
+          to: ${{ secrets.ALERT_EMAIL || secrets.SMTP_USER }}
+          from: "Surveillance valeriefrancois.fr"
+          body: |
+            Vérification manuelle réussie :
+            • Le site répond correctement (contenu authentique détecté)
+            • Aucun process suspect sur le serveur
+            • Charge CPU normale
+            • L'app Next.js tourne
+
+      - name: Email d'alerte
+        if: env.ALERTE != ''
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.SMTP_USER }}
+          password: ${{ secrets.SMTP_PASS }}
+          subject: "🚨 ALERTE valeriefrancois.fr — action requise"
+          to: ${{ secrets.ALERT_EMAIL || secrets.SMTP_USER }}
+          from: "Surveillance valeriefrancois.fr"
+          priority: high
+          body: ${{ env.ALERTE }}
