@@ -47,6 +47,18 @@ jobs:
             exit 1
           fi
 
+      - name: Contrôle des secrets (présence uniquement, jamais les valeurs)
+        env:
+          HAS_SFTP_HOST: ${{ secrets.SFTP_HOST != '' }}
+          HAS_SFTP_USER: ${{ secrets.SFTP_USER != '' }}
+          HAS_SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD != '' }}
+        run: |
+          ok=1
+          [ "$HAS_SFTP_HOST" = "true" ] && echo "✅ SFTP_HOST présent" || { echo "❌ SFTP_HOST manquant"; ok=0; }
+          [ "$HAS_SFTP_USER" = "true" ] && echo "✅ SFTP_USER présent" || { echo "❌ SFTP_USER manquant"; ok=0; }
+          [ "$HAS_SFTP_PASSWORD" = "true" ] && echo "✅ SFTP_PASSWORD présent" || { echo "❌ SFTP_PASSWORD manquant"; ok=0; }
+          [ "$ok" = "1" ] || exit 1
+
       - name: Vérifier le serveur (process suspects, CPU, app)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sshpass > /dev/null
