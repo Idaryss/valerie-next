@@ -30,6 +30,10 @@ concurrency:
 jobs:
   surveiller:
     runs-on: ubuntu-latest
+    # Même environnement que le déploiement : c'est là que vivent les
+    # secrets SFTP_HOST / SFTP_USER / SFTP_PASSWORD. Sans cette ligne,
+    # le job ne les voit pas et la connexion SSH échoue.
+    environment: production
     steps:
       - name: Vérifier le site (disponibilité + contenu)
         run: |
