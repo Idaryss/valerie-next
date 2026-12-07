@@ -90,7 +90,7 @@ jobs:
           password: ${{ secrets.SMTP_PASS }}
           subject: "✅ Surveillance valeriefrancois.fr — tout est OK"
           to: ${{ secrets.ALERT_EMAIL || secrets.SMTP_USER }}
-          from: "Surveillance valeriefrancois.fr"
+          from: "Surveillance valeriefrancois.fr <${{ secrets.SMTP_USER }}>"
           body: |
             Vérification manuelle réussie :
             • Le site répond correctement (contenu authentique détecté)
@@ -109,6 +109,6 @@ jobs:
           password: ${{ secrets.SMTP_PASS }}
           subject: "🚨 ALERTE valeriefrancois.fr — action requise"
           to: ${{ secrets.ALERT_EMAIL || secrets.SMTP_USER }}
-          from: "Surveillance valeriefrancois.fr"
+          from: "Surveillance valeriefrancois.fr <${{ secrets.SMTP_USER }}>"
           priority: high
           body: ${{ env.ALERTE }}
