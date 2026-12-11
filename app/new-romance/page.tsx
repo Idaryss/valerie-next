@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
-import { NEW_ROMANCE_DATA } from "../constant";
+import { getNewRomance } from "../content";
 import BookGrid from "../component/BookGrid";
 
 export const metadata: Metadata = {
@@ -12,13 +12,15 @@ export const metadata: Metadata = {
   },
 };
 
-const NewRomancePage: React.FC = () => {
+const NewRomancePage: React.FC = async () => {
+  const books = await getNewRomance();
+
   return (
     <div>
       <h2 className="text-4xl font-bold text-center mb-12 font-serif">
         New Romance
       </h2>
-      <BookGrid books={NEW_ROMANCE_DATA} />
+      <BookGrid books={books} />
     </div>
   );
 };

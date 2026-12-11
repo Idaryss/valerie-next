@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import type { Book } from "@/types";
-import { ALL_BOOKS_DATA, NOVELS_DATA } from "../constant";
 import BookModal from "./BookModal";
 
 const truncateSummary = (text: string, maxLength: number): string => {
@@ -14,13 +13,11 @@ const truncateSummary = (text: string, maxLength: number): string => {
   return text.substring(0, lastSpace > 0 ? lastSpace : maxLength) + "...";
 };
 
-const LatestBook: React.FC = () => {
-  const latestBook = ALL_BOOKS_DATA[ALL_BOOKS_DATA.length - 1];
+const LatestBook: React.FC<{ book: Book; categoryPath: string }> = ({
+  book,
+  categoryPath,
+}) => {
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
-
-  const latestBookCategoryPath = NOVELS_DATA.some((b) => b.id === latestBook.id)
-    ? "/novels"
-    : "/new-romance";
 
   return (
     <>
@@ -35,8 +32,8 @@ const LatestBook: React.FC = () => {
         <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
           <div className="w-full max-w-[220px] md:max-w-none md:w-1/4 flex-shrink-0">
             <img
-              src={latestBook.coverImageUrl}
-              alt={`Couverture de ${latestBook.title}`}
+              src={book.coverImageUrl}
+              alt={`Couverture de ${book.title}`}
               className="rounded-lg shadow-2xl w-full mx-auto transform hover:scale-105 transition-transform duration-500"
             />
           </div>
@@ -45,25 +42,25 @@ const LatestBook: React.FC = () => {
               roman
             </span>
             <h3 className="text-2xl md:text-3xl font-bold text-gray-900 font-serif">
-              {latestBook.title}
+              {book.title}
             </h3>
-            {latestBook.series && (
+            {book.series && (
               <p className="mt-1 text-sm font-semibold text-accent">
-                {latestBook.series}
+                {book.series}
               </p>
             )}
             <p className="mt-4 text-gray-600 leading-relaxed">
-              {truncateSummary(latestBook.summary, 280)}
+              {truncateSummary(book.summary, 280)}
             </p>
             <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <button
-                onClick={() => setSelectedBook(latestBook)}
+                onClick={() => setSelectedBook(book)}
                 className="btn-primary px-6 py-2.5"
               >
                 Lire le résumé
               </button>
               <Link
-                href={latestBookCategoryPath}
+                href={categoryPath}
                 className="btn-secondary text-center px-6 py-2.5"
               >
                 Voir les livres de cette collection

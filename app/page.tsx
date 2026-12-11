@@ -1,15 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import {
-  ALL_BOOKS_DATA,
-  AUTHOR_BIO,
-  AUTHOR_NAME,
-  NOVELS_DATA,
-  SITE_URL,
-} from "./constant";
+import { AUTHOR_BIO, AUTHOR_NAME, SITE_URL } from "./constant";
+import { getAllBooks } from "./content";
 import LatestBook from "./component/LatestBook";
 
-const Home = () => {
+const Home = async () => {
+  const allBooks = await getAllBooks();
+  const latestBook = allBooks[allBooks.length - 1];
   const bioSummary = AUTHOR_BIO.split("\n").filter((p) => p)[0];
 
   // Données structurées JSON-LD pour les moteurs de recherche (Person + Books)
@@ -25,12 +22,12 @@ const Home = () => {
         description:
           "Autrice de romans contemporains et de comédies romantiques signées Valy Péry.",
       },
-      ...ALL_BOOKS_DATA.map((book) => ({
+      ...allBooks.map((book) => ({
         "@type": "Book",
         name: book.title,
         author: { "@id": `${SITE_URL}/#author` },
         url: `${SITE_URL}${
-          NOVELS_DATA.some((b) => b.id === book.id) ? "/novels" : "/new-romance"
+          book.categorie === "roman" ? "/novels" : "/new-romance"
         }`,
         image: `${SITE_URL}${book.coverImageUrl}`,
         description: book.summary,
@@ -99,7 +96,14 @@ const Home = () => {
         </div>
 
         {/* Latest Book Section */}
-        <LatestBook />
+        {latestBook && (
+          <LatestBook
+            book={latestBook}
+            categoryPath={
+              latestBook.categorie === "roman" ? "/novels" : "/new-romance"
+            }
+          />
+        )}
       </div>
     </>
   );

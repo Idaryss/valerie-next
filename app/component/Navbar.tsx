@@ -41,6 +41,10 @@ const Navbar: React.FC<NavbarProps> = ({ authorName }) => {
     return `${common} ${isActive ? active : inactive}`;
   };
 
+  // L'atelier d'administration (/keystatic) vit hors du site public :
+  // on n'y affiche pas la navigation.
+  if (pathname.startsWith("/keystatic")) return null;
+
   return (
     <nav className="bg-card/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">

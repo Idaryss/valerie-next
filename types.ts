@@ -1,8 +1,11 @@
 export interface Book {
-  id: number;
+  /** Identifiant stable : le slug Keystatic (nom du fichier de la fiche) */
+  id: string;
   title: string;
   /** Nom de la série et numéro de tome, affiché sous le titre (ex. « Opérations Lou t. 1 ») */
   series?: string;
+  /** Catégorie pilote de la navigation : /novels (roman) ou /new-romance */
+  categorie: "roman" | "new-romance";
   coverImageUrl: string;
   summary: string;
   /** Lien direct vers la page d'achat ; sinon une recherche Amazon/Fnac est proposée */
@@ -10,7 +13,7 @@ export interface Book {
 }
 
 export interface NewsEvent {
-  id: number;
+  id: string;
   title: string;
   date: string;
   location: string;
@@ -19,7 +22,7 @@ export interface NewsEvent {
 }
 
 export interface PressItem {
-  id: number;
+  id: string;
   /** Optionnel : visuel de l'article (une carte typographique est générée sans image) */
   imageUrl?: string;
   title: string;

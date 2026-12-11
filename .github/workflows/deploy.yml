@@ -24,6 +24,12 @@ jobs:
           SMTP_PASS=${{ secrets.SMTP_PASS }}
           CONTACT_EMAIL=${{ secrets.CONTACT_EMAIL }}
 
+          # Atelier d'administration (/keystatic) — branchement GitHub
+          KEYSTATIC_GITHUB_CLIENT_ID=${{ secrets.KEYSTATIC_GITHUB_CLIENT_ID }}
+          KEYSTATIC_GITHUB_CLIENT_SECRET=${{ secrets.KEYSTATIC_GITHUB_CLIENT_SECRET }}
+          KEYSTATIC_SECRET=${{ secrets.KEYSTATIC_SECRET }}
+          NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG=${{ secrets.NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG }}
+
           NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
           TURNSTILE_SECRET_KEY=${{ secrets.TURNSTILE_SECRET_KEY }}
 

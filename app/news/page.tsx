@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import { getNewsEvents, getPressItems } from "../content";
 import NewsSection from "../component/NewsSection";
 
 export const metadata: Metadata = {
@@ -11,13 +12,15 @@ export const metadata: Metadata = {
   },
 };
 
-const NewsPage: React.FC = () => {
+const NewsPage: React.FC = async () => {
+  const [events, press] = await Promise.all([getNewsEvents(), getPressItems()]);
+
   return (
     <div>
       <h2 className="text-4xl font-bold text-center mb-16 font-serif">
         Presse &amp; Événements
       </h2>
-      <NewsSection />
+      <NewsSection events={events} press={press} />
     </div>
   );
 };
