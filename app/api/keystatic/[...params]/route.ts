@@ -13,10 +13,36 @@ function getHandler() {
   return handler;
 }
 
+/**
+ * Sur l'hébergement Infomaniak, le proxy transmet la requête au pod avec
+ * l'hôte interne (127.0.0.1:3000). Keystatic construit l'URL de retour
+ * GitHub à partir de cet hôte, ce qui ferait échouer l'OAuth
+ * ("redirect_uri is not associated with this application").
+ * On remplace donc l'hôte interne par l'URL publique du site.
+ */
+function withPublicOrigin(request: Request): Request {
+  const url = new URL(request.url);
+  if (url.hostname !== "localhost" && url.hostname !== "127.0.0.1") {
+    return request;
+  }
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!siteUrl) {
+    return request;
+  }
+  try {
+    const publicUrl = new URL(siteUrl);
+    url.protocol = publicUrl.protocol;
+    url.host = publicUrl.host;
+    return new Request(url.toString(), request);
+  } catch {
+    return request;
+  }
+}
+
 export async function GET(request: Request) {
-  return getHandler().GET(request);
+  return getHandler().GET(withPublicOrigin(request));
 }
 
 export async function POST(request: Request) {
-  return getHandler().POST(request);
+  return getHandler().POST(withPublicOrigin(request));
 }
