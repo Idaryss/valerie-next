@@ -9,6 +9,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: write # permet au job de committer le journal de diagnostic
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -92,3 +94,21 @@ jobs:
           sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
             "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
             "bash -s" < /tmp/build-remote.sh
+
+      # En cas d'échec : le journal du build (lu directement sur le disque du
+      # serveur) est committé dans le dépôt avec [skip ci], où il peut être
+      # relu sans accès authentifié (debug/build-log.txt).
+      - name: Publish build log (diagnostics)
+        if: failure()
+        run: |
+          mkdir -p debug
+          sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
+            "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
+            "cat sites/valeriefrancois.fr/public/build-log.txt 2>/dev/null || echo 'LE_LOG_NEXISTE_PAS_SUR_LE_SERVEUR : le script a echoue avant son ecriture'" \
+            > debug/build-log.txt || echo 'ECHEC_DE_LA_CONNEXION_SSH' > debug/build-log.txt
+          tail -n 30 debug/build-log.txt
+          git config user.name "deploy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add debug/build-log.txt
+          git commit -m "[skip ci] debug: journal du build serveur" || echo "rien de nouveau a commiter"
+          git push origin HEAD:master || echo "push du diagnostic impossible"
