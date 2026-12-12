@@ -9,13 +9,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: production
-    permissions:
-      contents: write # permet au job de committer le journal de diagnostic
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Génère le .env du serveur à partir des GitHub Secrets.
+      # Génère le .env AVANT le build : les variables NEXT_PUBLIC_* sont
+      # incrustées dans le bundle au moment de la compilation.
       # Le délimiteur 'EOF' est quoté : les secrets contenant $, ` ou ! sont
       # écrits tels quels, jamais interprétés par le shell.
       - name: Generate .env from secrets
@@ -38,6 +37,14 @@ jobs:
           NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }}
           EOF
 
+      # Le site est construit ICI, sur les machines de GitHub : le serveur
+      # n'a jamais à compiler (ni CPU, ni npm chez l'hébergeur).
+      # npm ci suit package-lock.json — les mêmes versions que le pod.
+      - name: Build with npm
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
       - name: Deploy via SFTP
         uses: wlixcc/SFTP-Deploy-Action@v1.2.6
         with:
@@ -45,84 +52,20 @@ jobs:
           port: 22
           username: ${{ secrets.SFTP_USER }}
           password: ${{ secrets.SFTP_PASSWORD }}
-          local_path: ./ # what to upload (current repo files)
+          local_path: ./ # what to upload (current repo files, .next inclus)
           remote_path: sites/valeriefrancois.fr
           sftp_only: true
-          rsyncArgs: "--exclude=.git --exclude=node_modules --exclude=*.log"
+          rsyncArgs: "--exclude=.git --exclude=node_modules --exclude=*.log --exclude=.next/cache"
 
-      # Le pod n'accepte qu'une seule connexion SSH par déploiement (les
-      # connexions suivantes échouent). On fait donc TOUT dans une seule
-      # session : écriture du .env, installation des dépendances, build.
-      # En cas d'échec, la sortie complète (journal du build et erreurs SSH)
-      # est committée avec [skip ci] pour être lue sans authentification
-      # (debug/build-log.txt).
-      - name: Write .env and build on the server
-        timeout-minutes: 20
+      # L'action SFTP exclut les fichiers cachés (glob * dans entrypoint.sh),
+      # donc le .env doit être écrit séparément. Connexion SSH unique et
+      # courte (quelques centaines de millisecondes) : le pod d'Infomaniak
+      # limite les connexions et coupe les sessions muettes de plus de 60 s,
+      # ce qui rend tout build serveur impossible.
+      - name: Write .env on the server
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sshpass > /dev/null
-          {
-            echo "cat > .env <<'ENVEOF'"
-            cat .env
-            echo "ENVEOF"
-            cat <<'BUILDSCRIPT'
-          set -u
-          cd sites/valeriefrancois.fr || exit 1
-          LOG=public/build-log.txt
-          {
-            echo "=== PATH=$PATH"
-            which node npm || true
-            node -v 2>&1
-            npm -v 2>&1
-            echo "=== début $(date +%T)"
-          } > "$LOG" 2>&1
-          # Le serveur coupe les sessions SSH muettes au bout de 60 s :
-          # on émet un battement de cœur toutes les 10 s pendant npm i.
-          npm i --no-audit --no-fund >> "$LOG" 2>&1 &
-          P1=$!
-          while kill -0 "$P1" 2>/dev/null; do sleep 10; echo "… npm i en cours $(date +%T)"; done
-          wait "$P1"; RC1=$?
-          echo "npm i : code $RC1"
-          if [ "$RC1" -ne 0 ]; then
-            echo "=== journal (npm i) ==="
-            tail -n 40 "$LOG"
-            exit 1
-          fi
-          npm run build >> "$LOG" 2>&1 &
-          P2=$!
-          while kill -0 "$P2" 2>/dev/null; do sleep 10; echo "… build en cours $(date +%T)"; done
-          wait "$P2"; RC2=$?
-          echo "npm run build : code $RC2"
-          if [ "$RC2" -ne 0 ]; then
-            echo "=== journal (build) ==="
-            tail -n 40 "$LOG"
-            exit 1
-          fi
-          echo BUILD_OK
-          rm -f "$LOG"
-          BUILDSCRIPT
-          } > /tmp/remote.sh
-          for i in 1 2 3; do
-            echo "--- tentative SSH n°$i ---"
-            # Forme éprouvée par l'étape .env : "cat > fichier" via stdin,
-            # suivi de l'exécution du fichier téléversé. ssh -vv trace tout.
-            if sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -vv -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 \
-              "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
-              "cat > /tmp/deploy-remote.sh && bash /tmp/deploy-remote.sh" \
-              < /tmp/remote.sh > /tmp/build-out.txt 2>&1; then
-              echo "build serveur OK (tentative $i)"
-              tail -n 5 /tmp/build-out.txt
-              exit 0
-            fi
-            echo "tentative $i échouée"
-            grep -q BUILD_FAILED /tmp/build-out.txt && break # connexion OK, build en échec : inutile de retenter
-            [ "$i" -lt 3 ] && sleep 30
-          done
-          echo "=== échec du build serveur, publication du diagnostic ==="
-          mkdir -p debug
-          cp /tmp/build-out.txt debug/build-log.txt
-          git config user.name "deploy-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add debug/build-log.txt
-          git commit -m "debug: journal du build serveur [skip ci]" || true
-          git push origin HEAD:master || true
-          exit 1
+          sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
+            "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
+            "cat > sites/valeriefrancois.fr/.env" < .env
+          echo ".env uploaded ($(wc -l < .env) lines, values masked)"
