@@ -62,9 +62,30 @@ jobs:
       # sur le pod après chaque déploiement, pour ne jamais dépendre d'un
       # build manuel dans le manager. Un simple redémarrage de l'application
       # suffit ensuite à servir la nouvelle version.
+      # Le journal complet est écrit dans build-log.txt (lisible en HTTPS) :
+      # supprimé si le build réussit, conservé pour diagnostic sinon.
       - name: Build on the server
         timeout-minutes: 15
         run: |
+          cat > /tmp/build-remote.sh <<'EOF'
+          set -u
+          cd sites/valeriefrancois.fr || exit 1
+          {
+            echo "=== PATH=$PATH"
+            which node npm || true
+            node -v 2>&1
+            npm -v 2>&1
+          } > build-log.txt 2>&1
+          if npm i --no-audit --no-fund >> build-log.txt 2>&1 && npm run build >> build-log.txt 2>&1; then
+            echo BUILD_OK >> build-log.txt
+            tail -n 40 build-log.txt
+            rm -f build-log.txt
+          else
+            echo BUILD_FAILED >> build-log.txt
+            tail -n 60 build-log.txt
+            exit 1
+          fi
+          EOF
           sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
             "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
-            "bash -lc 'cd sites/valeriefrancois.fr && npm i --no-audit --no-fund && npm run build'"
+            "bash -s" < /tmp/build-remote.sh
