@@ -1,3 +1,134 @@
+debug1: OpenSSH_10.2p1 Ubuntu-2ubuntu3.8, OpenSSL 3.5.5 27 Jan 2026
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: Reading configuration data /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf
+debug1: /etc/ssh/ssh_config line 21: Applying options for *
+debug2: resolving "57-103336.ssh.hosting-ik.com" port 22
+debug1: Connecting to 57-103336.ssh.hosting-ik.com [83.166.132.166] port 22.
+debug2: fd 3 setting O_NONBLOCK
+debug1: fd 3 clearing O_NONBLOCK
+debug1: Connection established.
+debug1: no pubkey loaded from /home/runner/.ssh/id_rsa
+debug1: identity file /home/runner/.ssh/id_rsa type -1
+debug1: no identity pubkey loaded from /home/runner/.ssh/id_rsa
+debug1: no pubkey loaded from /home/runner/.ssh/id_ecdsa
+debug1: identity file /home/runner/.ssh/id_ecdsa type -1
+debug1: no identity pubkey loaded from /home/runner/.ssh/id_ecdsa
+debug1: no pubkey loaded from /home/runner/.ssh/id_ecdsa_sk
+debug1: identity file /home/runner/.ssh/id_ecdsa_sk type -1
+debug1: no identity pubkey loaded from /home/runner/.ssh/id_ecdsa_sk
+debug1: no pubkey loaded from /home/runner/.ssh/id_ed25519
+debug1: identity file /home/runner/.ssh/id_ed25519 type -1
+debug1: no identity pubkey loaded from /home/runner/.ssh/id_ed25519
+debug1: no pubkey loaded from /home/runner/.ssh/id_ed25519_sk
+debug1: identity file /home/runner/.ssh/id_ed25519_sk type -1
+debug1: no identity pubkey loaded from /home/runner/.ssh/id_ed25519_sk
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+debug1: Remote protocol version 2.0, remote software version ContainerSSH
+debug1: compat_banner: no match: ContainerSSH
+debug2: fd 3 setting O_NONBLOCK
+debug1: Authenticating to 57-103336.ssh.hosting-ik.com:22 as 'fh5Strkj3aW_idaryss'
+debug1: load_hostkeys: fopen /home/runner/.ssh/known_hosts2: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh/ssh_known_hosts2: No such file or directory
+debug1: SSH2_MSG_KEXINIT sent
+debug1: SSH2_MSG_KEXINIT received
+debug2: local client KEXINIT proposal
+debug2: KEX algorithms: mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-c,kex-strict-c-v00@openssh.com
+debug2: host key algorithms: ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+debug2: ciphers ctos: chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr
+debug2: ciphers stoc: chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr
+debug2: MACs ctos: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+debug2: MACs stoc: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+debug2: compression ctos: none,zlib@openssh.com
+debug2: compression stoc: none,zlib@openssh.com
+debug2: languages ctos: 
+debug2: languages stoc: 
+debug2: first_kex_follows 0 
+debug2: reserved 0 
+debug2: peer server KEXINIT proposal
+debug2: KEX algorithms: curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com
+debug2: host key algorithms: ssh-ed25519,rsa-sha2-256,rsa-sha2-512,ssh-rsa
+debug2: ciphers ctos: chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+debug2: ciphers stoc: chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+debug2: MACs ctos: hmac-sha2-256-etm@openssh.com,hmac-sha2-256
+debug2: MACs stoc: hmac-sha2-256-etm@openssh.com,hmac-sha2-256
+debug2: compression ctos: none
+debug2: compression stoc: none
+debug2: languages ctos: 
+debug2: languages stoc: 
+debug2: first_kex_follows 0 
+debug2: reserved 0 
+debug1: kex: algorithm: curve25519-sha256@libssh.org
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none
+debug1: expecting SSH2_MSG_KEX_ECDH_REPLY
+debug1: SSH2_MSG_KEX_ECDH_REPLY received
+debug1: Server host key: ssh-ed25519 SHA256:fKVOZJvOwD5z4tE3NEVtc49O54P0BuHVGmtgAyyz/UU
+debug1: load_hostkeys: fopen /home/runner/.ssh/known_hosts2: No such file or directory
+debug1: load_hostkeys: fopen /etc/ssh/ssh_known_hosts2: No such file or directory
+debug1: Host '57-103336.ssh.hosting-ik.com' is known and matches the ED25519 host key.
+debug1: Found key in /home/runner/.ssh/known_hosts:1
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3
+debug2: ssh_set_newkeys: mode 1
+debug1: rekey out after 134217728 blocks
+debug1: SSH2_MSG_NEWKEYS sent
+debug1: expecting SSH2_MSG_NEWKEYS
+debug1: ssh_packet_read_poll2: resetting read seqnr 3
+debug1: SSH2_MSG_NEWKEYS received
+debug2: ssh_set_newkeys: mode 0
+debug1: rekey in after 134217728 blocks
+debug2: KEX algorithms: mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-c,kex-strict-c-v00@openssh.com
+debug2: host key algorithms: ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+debug2: ciphers ctos: chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr
+debug2: ciphers stoc: chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr
+debug2: MACs ctos: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+debug2: MACs stoc: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+debug2: compression ctos: none,zlib@openssh.com
+debug2: compression stoc: none,zlib@openssh.com
+debug2: languages ctos: 
+debug2: languages stoc: 
+debug2: first_kex_follows 0 
+debug2: reserved 0 
 ** WARNING: connection is not using a post-quantum key exchange algorithm.
 ** This session may be vulnerable to "store now, decrypt later" attacks.
 ** The server may need to be upgraded. See https://openssh.com/pq.html
+debug1: SSH2_MSG_EXT_INFO received
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-256,rsa-sha2-512,ssh-rsa,ssh-dss>
+debug1: kex_ext_info_check_ver: ping@openssh.com=<0>
+debug2: service_accept: ssh-userauth
+debug1: SSH2_MSG_SERVICE_ACCEPT received
+debug1: Authentications that can continue: password,publickey,keyboard-interactive
+debug1: Next authentication method: publickey
+debug1: Will attempt key: /home/runner/.ssh/id_rsa 
+debug1: Will attempt key: /home/runner/.ssh/id_ecdsa 
+debug1: Will attempt key: /home/runner/.ssh/id_ecdsa_sk 
+debug1: Will attempt key: /home/runner/.ssh/id_ed25519 
+debug1: Will attempt key: /home/runner/.ssh/id_ed25519_sk 
+debug2: pubkey_prepare: done
+debug1: Trying private key: /home/runner/.ssh/id_rsa
+debug1: Trying private key: /home/runner/.ssh/id_ecdsa
+debug1: Trying private key: /home/runner/.ssh/id_ecdsa_sk
+debug1: Trying private key: /home/runner/.ssh/id_ed25519
+debug1: Trying private key: /home/runner/.ssh/id_ed25519_sk
+debug2: we did not send a packet, disable method
+debug1: Next authentication method: keyboard-interactive
+debug2: userauth_kbdint
+debug2: we sent a keyboard-interactive packet, wait for reply
+debug1: Authentications that can continue: password,publickey,keyboard-interactive
+debug2: we did not send a packet, disable method
+debug1: Next authentication method: password
+debug2: we sent a password packet, wait for reply
+Authenticated to 57-103336.ssh.hosting-ik.com ([83.166.132.166]:22) using "password".
+debug2: fd 4 setting O_NONBLOCK
+debug2: fd 5 setting O_NONBLOCK
+debug1: channel 0: new session [client-session] (inactive timeout: 0)
+debug2: channel 0: send open
+debug1: Entering interactive session.
+debug1: pledge: filesystem
+debug2: client_loop: session QoS is now interactive
+debug2: fd 3 setting TCP_NODELAY
+Connection to 57-103336.ssh.hosting-ik.com closed by remote host.
+debug1: channel 0: free: client-session, nchannels 1
+Transferred: sent 2016, received 1156 bytes, in 60.0 seconds
+Bytes per second: sent 33.6, received 19.3
+debug1: Exit status -1
