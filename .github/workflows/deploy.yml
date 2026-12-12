@@ -57,3 +57,14 @@ jobs:
             "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
             "cat > sites/valeriefrancois.fr/.env" < .env
           echo ".env uploaded ($(wc -l < .env) lines, values masked)"
+
+      # Le serveur sert le code compilé : on reconstruit le build directement
+      # sur le pod après chaque déploiement, pour ne jamais dépendre d'un
+      # build manuel dans le manager. Un simple redémarrage de l'application
+      # suffit ensuite à servir la nouvelle version.
+      - name: Build on the server
+        timeout-minutes: 15
+        run: |
+          sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
+            "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
+            "bash -lc 'cd sites/valeriefrancois.fr && npm i --no-audit --no-fund && npm run build'"
