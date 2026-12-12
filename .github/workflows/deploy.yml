@@ -73,16 +73,32 @@ jobs:
             which node npm || true
             node -v 2>&1
             npm -v 2>&1
+            echo "=== début $(date +%T)"
           } > "$LOG" 2>&1
-          if npm i --no-audit --no-fund >> "$LOG" 2>&1 && npm run build >> "$LOG" 2>&1; then
-            echo BUILD_OK
-            rm -f "$LOG"
-          else
-            echo BUILD_FAILED
-            echo "=== journal du build ==="
-            tail -n 50 "$LOG"
+          # Le serveur coupe les sessions SSH muettes au bout de 60 s :
+          # on émet un battement de cœur toutes les 10 s pendant npm i.
+          npm i --no-audit --no-fund >> "$LOG" 2>&1 &
+          P1=$!
+          while kill -0 "$P1" 2>/dev/null; do sleep 10; echo "… npm i en cours $(date +%T)"; done
+          wait "$P1"; RC1=$?
+          echo "npm i : code $RC1"
+          if [ "$RC1" -ne 0 ]; then
+            echo "=== journal (npm i) ==="
+            tail -n 40 "$LOG"
             exit 1
           fi
+          npm run build >> "$LOG" 2>&1 &
+          P2=$!
+          while kill -0 "$P2" 2>/dev/null; do sleep 10; echo "… build en cours $(date +%T)"; done
+          wait "$P2"; RC2=$?
+          echo "npm run build : code $RC2"
+          if [ "$RC2" -ne 0 ]; then
+            echo "=== journal (build) ==="
+            tail -n 40 "$LOG"
+            exit 1
+          fi
+          echo BUILD_OK
+          rm -f "$LOG"
           BUILDSCRIPT
           } > /tmp/remote.sh
           for i in 1 2 3; do
