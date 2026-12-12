@@ -64,10 +64,10 @@ jobs:
       # sur le pod après chaque déploiement, pour ne jamais dépendre d'un
       # build manuel dans le manager. Un simple redémarrage de l'application
       # suffit ensuite à servir la nouvelle version.
-      # Le journal complet est écrit dans build-log.txt (lisible en HTTPS) :
-      # supprimé si le build réussit, conservé pour diagnostic sinon.
+      # Le pod ne semble accepter qu'une connexion SSH par fenêtre de temps :
+      # on retente plusieurs fois avec des pauses.
       - name: Build on the server
-        timeout-minutes: 15
+        timeout-minutes: 20
         run: |
           cat > /tmp/build-remote.sh <<'EOF'
           set -u
@@ -83,32 +83,44 @@ jobs:
           } > "$LOG" 2>&1
           if npm i --no-audit --no-fund >> "$LOG" 2>&1 && npm run build >> "$LOG" 2>&1; then
             echo BUILD_OK >> "$LOG"
-            tail -n 40 "$LOG"
             rm -f "$LOG"
           else
             echo BUILD_FAILED >> "$LOG"
-            tail -n 60 "$LOG"
             exit 1
           fi
           EOF
-          sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
-            "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
-            "bash -s" < /tmp/build-remote.sh
+          for i in 1 2 3 4 5; do
+            echo "--- tentative SSH n°$i ---"
+            if sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 \
+              "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
+              "bash -s" < /tmp/build-remote.sh; then
+              echo "build serveur OK (tentative $i)"
+              exit 0
+            fi
+            echo "tentative $i échouée"
+            [ "$i" -lt 5 ] && sleep 30
+          done
+          exit 1
 
-      # En cas d'échec : le journal du build (lu directement sur le disque du
-      # serveur) est committé dans le dépôt avec [skip ci], où il peut être
-      # relu sans accès authentifié (debug/build-log.txt).
+      # En cas d'échec : on relit le journal du build directement sur le disque
+      # du serveur (erreurs SSH comprises) et on le committe avec [skip ci],
+      # où il peut être relu sans accès authentifié (debug/build-log.txt).
       - name: Publish build log (diagnostics)
         if: failure()
         run: |
           mkdir -p debug
-          sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
-            "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
-            "cat sites/valeriefrancois.fr/public/build-log.txt 2>/dev/null || echo 'LE_LOG_NEXISTE_PAS_SUR_LE_SERVEUR : le script a echoue avant son ecriture'" \
-            > debug/build-log.txt || echo 'ECHEC_DE_LA_CONNEXION_SSH' > debug/build-log.txt
-          tail -n 30 debug/build-log.txt
+          for i in 1 2 3; do
+            sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 \
+              "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
+              "echo '=== CONNEXION OK'; cd sites/valeriefrancois.fr && cat public/build-log.txt 2>/dev/null || echo 'LE_LOG_NEXISTE_PAS_SUR_LE_SERVEUR'" \
+              > debug/build-log.txt 2>&1 && grep -q 'CONNEXION OK' debug/build-log.txt && break
+            echo "--- tentative diagnostic n°$i échouée ---" >> debug/build-log.txt
+            [ "$i" -lt 3 ] && sleep 30
+          done
+          grep -q 'CONNEXION OK' debug/build-log.txt || echo 'TOUTES_LES_CONNEXIONS_SSH_ONTO_ECHOUE' >> debug/build-log.txt
+          tail -n 50 debug/build-log.txt
           git config user.name "deploy-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add debug/build-log.txt
-          git commit -m "[skip ci] debug: journal du build serveur" || echo "rien de nouveau a commiter"
+          git commit -m "debug: journal du build serveur [skip ci]" || echo "rien de nouveau a commiter"
           git push origin HEAD:master || echo "push du diagnostic impossible"
