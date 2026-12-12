@@ -87,9 +87,12 @@ jobs:
           } > /tmp/remote.sh
           for i in 1 2 3; do
             echo "--- tentative SSH n°$i ---"
-            if sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 \
+            # Forme éprouvée par l'étape .env : "cat > fichier" via stdin,
+            # suivi de l'exécution du fichier téléversé. ssh -vv trace tout.
+            if sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -vv -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 \
               "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
-              "bash -s" < /tmp/remote.sh > /tmp/build-out.txt 2>&1; then
+              "cat > /tmp/deploy-remote.sh && bash /tmp/deploy-remote.sh" \
+              < /tmp/remote.sh > /tmp/build-out.txt 2>&1; then
               echo "build serveur OK (tentative $i)"
               tail -n 5 /tmp/build-out.txt
               exit 0
