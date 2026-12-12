@@ -39,7 +39,7 @@ jobs:
           EOF
 
       - name: Deploy via SFTP
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.6  
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
         with:
           server: ${{ secrets.SFTP_HOST }}
           port: 22
@@ -50,26 +50,21 @@ jobs:
           sftp_only: true
           rsyncArgs: "--exclude=.git --exclude=node_modules --exclude=*.log"
 
-      # L'action SFTP exclut les fichiers cachés (glob * dans entrypoint.sh),
-      # donc le .env doit être écrit séparément, directement sur le serveur.
-      - name: Write .env on the server
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq sshpass > /dev/null
-          sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
-            "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
-            "cat > sites/valeriefrancois.fr/.env" < .env
-          echo ".env uploaded ($(wc -l < .env) lines, values masked)"
-
-      # Le serveur sert le code compilé : on reconstruit le build directement
-      # sur le pod après chaque déploiement, pour ne jamais dépendre d'un
-      # build manuel dans le manager. Un simple redémarrage de l'application
-      # suffit ensuite à servir la nouvelle version.
-      # Le pod ne semble accepter qu'une connexion SSH par fenêtre de temps :
-      # on retente plusieurs fois avec des pauses.
-      - name: Build on the server
+      # Le pod n'accepte qu'une seule connexion SSH par déploiement (les
+      # connexions suivantes échouent). On fait donc TOUT dans une seule
+      # session : écriture du .env, installation des dépendances, build.
+      # En cas d'échec, la sortie complète (journal du build et erreurs SSH)
+      # est committée avec [skip ci] pour être lue sans authentification
+      # (debug/build-log.txt).
+      - name: Write .env and build on the server
         timeout-minutes: 20
         run: |
-          cat > /tmp/build-remote.sh <<'EOF'
+          sudo apt-get update -qq && sudo apt-get install -y -qq sshpass > /dev/null
+          {
+            echo "cat > .env <<'ENVEOF'"
+            cat .env
+            echo "ENVEOF"
+            cat <<'BUILDSCRIPT'
           set -u
           cd sites/valeriefrancois.fr || exit 1
           LOG=public/build-log.txt
@@ -78,49 +73,37 @@ jobs:
             which node npm || true
             node -v 2>&1
             npm -v 2>&1
-            df -h . | tail -n 1
-            free -m 2>/dev/null | head -n 2 || true
           } > "$LOG" 2>&1
           if npm i --no-audit --no-fund >> "$LOG" 2>&1 && npm run build >> "$LOG" 2>&1; then
-            echo BUILD_OK >> "$LOG"
+            echo BUILD_OK
             rm -f "$LOG"
           else
-            echo BUILD_FAILED >> "$LOG"
+            echo BUILD_FAILED
+            echo "=== journal du build ==="
+            tail -n 50 "$LOG"
             exit 1
           fi
-          EOF
-          for i in 1 2 3 4 5; do
+          BUILDSCRIPT
+          } > /tmp/remote.sh
+          for i in 1 2 3; do
             echo "--- tentative SSH n°$i ---"
             if sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 \
               "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
-              "bash -s" < /tmp/build-remote.sh; then
+              "bash -s" < /tmp/remote.sh > /tmp/build-out.txt 2>&1; then
               echo "build serveur OK (tentative $i)"
+              tail -n 5 /tmp/build-out.txt
               exit 0
             fi
             echo "tentative $i échouée"
-            [ "$i" -lt 5 ] && sleep 30
-          done
-          exit 1
-
-      # En cas d'échec : on relit le journal du build directement sur le disque
-      # du serveur (erreurs SSH comprises) et on le committe avec [skip ci],
-      # où il peut être relu sans accès authentifié (debug/build-log.txt).
-      - name: Publish build log (diagnostics)
-        if: failure()
-        run: |
-          mkdir -p debug
-          for i in 1 2 3; do
-            sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 \
-              "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
-              "echo '=== CONNEXION OK'; cd sites/valeriefrancois.fr && cat public/build-log.txt 2>/dev/null || echo 'LE_LOG_NEXISTE_PAS_SUR_LE_SERVEUR'" \
-              > debug/build-log.txt 2>&1 && grep -q 'CONNEXION OK' debug/build-log.txt && break
-            echo "--- tentative diagnostic n°$i échouée ---" >> debug/build-log.txt
+            grep -q BUILD_FAILED /tmp/build-out.txt && break # connexion OK, build en échec : inutile de retenter
             [ "$i" -lt 3 ] && sleep 30
           done
-          grep -q 'CONNEXION OK' debug/build-log.txt || echo 'TOUTES_LES_CONNEXIONS_SSH_ONTO_ECHOUE' >> debug/build-log.txt
-          tail -n 50 debug/build-log.txt
+          echo "=== échec du build serveur, publication du diagnostic ==="
+          mkdir -p debug
+          cp /tmp/build-out.txt debug/build-log.txt
           git config user.name "deploy-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add debug/build-log.txt
-          git commit -m "debug: journal du build serveur [skip ci]" || echo "rien de nouveau a commiter"
-          git push origin HEAD:master || echo "push du diagnostic impossible"
+          git commit -m "debug: journal du build serveur [skip ci]" || true
+          git push origin HEAD:master || true
+          exit 1
