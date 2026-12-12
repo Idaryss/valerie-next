@@ -70,19 +70,22 @@ jobs:
           cat > /tmp/build-remote.sh <<'EOF'
           set -u
           cd sites/valeriefrancois.fr || exit 1
+          LOG=public/build-log.txt
           {
             echo "=== PATH=$PATH"
             which node npm || true
             node -v 2>&1
             npm -v 2>&1
-          } > build-log.txt 2>&1
-          if npm i --no-audit --no-fund >> build-log.txt 2>&1 && npm run build >> build-log.txt 2>&1; then
-            echo BUILD_OK >> build-log.txt
-            tail -n 40 build-log.txt
-            rm -f build-log.txt
+            df -h . | tail -n 1
+            free -m 2>/dev/null | head -n 2 || true
+          } > "$LOG" 2>&1
+          if npm i --no-audit --no-fund >> "$LOG" 2>&1 && npm run build >> "$LOG" 2>&1; then
+            echo BUILD_OK >> "$LOG"
+            tail -n 40 "$LOG"
+            rm -f "$LOG"
           else
-            echo BUILD_FAILED >> build-log.txt
-            tail -n 60 build-log.txt
+            echo BUILD_FAILED >> "$LOG"
+            tail -n 60 "$LOG"
             exit 1
           fi
           EOF
