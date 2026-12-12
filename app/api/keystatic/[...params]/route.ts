@@ -32,7 +32,11 @@ function withPublicOrigin(request: Request): Request {
   try {
     const publicUrl = new URL(siteUrl);
     url.protocol = publicUrl.protocol;
+    // ⚠️ Assigner .host ne retire PAS le port existant (comportement WHATWG) :
+    // il faut réassigner .port explicitement, sinon le port interne du pod
+    // (ex. :3000) reste collé à l'URL publique.
     url.host = publicUrl.host;
+    url.port = publicUrl.port;
     return new Request(url.toString(), request);
   } catch {
     return request;
