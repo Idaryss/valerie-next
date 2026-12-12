@@ -127,8 +127,41 @@ debug1: Entering interactive session.
 debug1: pledge: filesystem
 debug2: client_loop: session QoS is now interactive
 debug2: fd 3 setting TCP_NODELAY
-Connection to 57-103336.ssh.hosting-ik.com closed by remote host.
+debug2: channel_input_open_confirmation: channel 0: callback start
+debug2: client_session2_setup: id 0
+debug1: Sending environment.
+debug1: channel 0: setting env LANG = "C.UTF-8"
+debug2: channel 0: request env confirm 0
+debug1: Sending command: cat > /tmp/deploy-remote.sh && bash /tmp/deploy-remote.sh
+debug2: channel 0: request exec confirm 1
+debug2: channel_input_open_confirmation: channel 0: callback done
+debug2: channel 0: open confirm rwindow 2097152 rmax 32768
+debug2: client_loop: session QoS is now non-interactive
+debug2: channel 0: read failed rfd 4 maxlen 32768: Broken pipe
+debug2: channel 0: read failed
+debug2: chan_shutdown_read: channel 0: (i0 o0 sock -1 wfd 4 efd 6 [write])
+debug2: channel 0: input open -> drain
+debug2: channel 0: ibuf empty
+debug2: channel 0: send eof
+debug2: channel 0: input drain -> closed
+debug2: channel_input_status_confirm: type 99 id 0
+debug2: exec request accepted on channel 0
+debug1: client_input_channel_req: channel 0 rtype exit-signal reply 0
+debug2: channel 0: rcvd eof
+debug2: channel 0: output open -> drain
+debug2: channel 0: obuf empty
+debug2: chan_shutdown_write: channel 0: (i3 o1 sock -1 wfd 5 efd 6 [write])
+debug2: channel 0: output drain -> closed
+debug2: channel 0: rcvd close
+debug2: channel 0: almost dead
+debug2: channel 0: gc: notify user
+debug2: channel 0: gc: user detached
+debug2: channel 0: send_close2
+debug2: channel 0: send close for remote id 0
+debug2: channel 0: is dead
+debug2: channel 0: garbage collecting
 debug1: channel 0: free: client-session, nchannels 1
-Transferred: sent 2016, received 1156 bytes, in 60.0 seconds
-Bytes per second: sent 33.6, received 19.3
+debug2: client_loop: session QoS is now interactive
+Transferred: sent 3708, received 1296 bytes, in 10.4 seconds
+Bytes per second: sent 357.0, received 124.8
 debug1: Exit status -1
