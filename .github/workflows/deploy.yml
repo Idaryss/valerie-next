@@ -67,5 +67,5 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq sshpass > /dev/null
           sshpass -p "${{ secrets.SFTP_PASSWORD }}" ssh -o StrictHostKeyChecking=no -p 22 \
             "${{ secrets.SFTP_USER }}@${{ secrets.SFTP_HOST }}" \
-            "cat > sites/valeriefrancois.fr/.env" < .env
-          echo ".env uploaded ($(wc -l < .env) lines, values masked)"
+            "cat > sites/valeriefrancois.fr/.env && cd sites/valeriefrancois.fr && { echo '=== inventaire du dossier (déploiement du $(date -u +%FT%TZ))'; ls -la; echo '=== BUILD_ID présent sur le serveur'; cat build/BUILD_ID 2>/dev/null || echo 'ABSENT'; } > public/deploy-log.txt" < .env
+          echo ".env uploaded ($(wc -l < .env) lines, values masked) — inventaire écrit dans public/deploy-log.txt"
