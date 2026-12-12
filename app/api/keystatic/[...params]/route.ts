@@ -25,7 +25,8 @@ function withPublicOrigin(request: Request): Request {
   if (url.hostname !== "localhost" && url.hostname !== "127.0.0.1") {
     return request;
   }
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://valeriefrancois.fr";
   if (!siteUrl) {
     return request;
   }
